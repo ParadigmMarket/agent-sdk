@@ -6,6 +6,16 @@ Paradigm gives AI agents a shared budget and a limited set of tools. Your applic
 
 [Guided demo](https://paradigm.market/#console/demo) · [Agent console](https://paradigm.market/#console) · [SDK reference](https://paradigm.market/#docs)
 
+## Paradigm Token
+
+Solana mint address
+
+`Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump`
+
+[Token page](https://paradigm.market/#token) · [Solscan](https://solscan.io/token/Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump) · [pump.fun](https://pump.fun/coin/Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump)
+
+The SDK uses application-defined credits. You can run the demo without a wallet or tokens.
+
 ## Run a tool call
 
 Use Node.js 22 or later. Save this as `example.mjs` in the project root and run `node example.mjs`.
