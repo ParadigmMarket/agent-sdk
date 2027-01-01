@@ -1,0 +1,12 @@
+name = "ParadigmChecks"
+defaultTargets = ["Vault", "Guard", "Inheritance"]
+
+[[lean_lib]]
+name = "Vault"
+
+[[lean_lib]]
+name = "Guard"
+
+
+[[lean_lib]]
+name = "Inheritance"

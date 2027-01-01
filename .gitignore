@@ -1,0 +1,8 @@
+.netlify
+.openai/
+.env
+.env.*
+node_modules/
+.lake/
+guard_test
+next.pdm
