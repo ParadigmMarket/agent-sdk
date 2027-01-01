@@ -153,16 +153,33 @@ function chapterList(key){
 }
 $('search').oninput=()=>chapterList(location.hash.split('/')[1]||keys[0])
 $('search').onkeydown=e=>{if(e.key==='Enter')$('chapters').querySelector('a')?.click()}
+let copyTimer
+$('copyMint').onclick=async()=>{
+ const mint=$('mintAddress'), label=$('copyMint').querySelector('span')
+ clearTimeout(copyTimer)
+ try {
+  await navigator.clipboard.writeText(mint.textContent)
+  label.textContent='Copied'
+  $('mintStatus').textContent='Mint address copied'
+ } catch {
+  const range=document.createRange(), selection=window.getSelection()
+  range.selectNodeContents(mint)
+  selection.removeAllRanges()
+  selection.addRange(range)
+  $('mintStatus').textContent='Address selected. Use your device’s Copy command.'
+ }
+ copyTimer=setTimeout(()=>{label.textContent='Copy';$('mintStatus').textContent=''},3200)
+}
 function route(){
  const [page,section]=location.hash.slice(1).split('?')[0].split('/')
- const routes={console:'desk',connect:'desk',docs:'manual',playground:'workspace',challenge:'proofs',proofs:'proofs'}
+ const routes={token:'token',console:'desk',connect:'desk',docs:'manual',playground:'workspace',challenge:'proofs',proofs:'proofs'}
  const target=Object.hasOwn(routes,page)?routes[page]:'home'
  if(document.body.classList.contains('expanded'))$('expand').click()
  for(const el of document.querySelectorAll('main'))el.hidden=el.id!==target
  document.body.dataset.page=target
  menu(false)
  for(const a of $('nav').children)a.classList.toggle('active',a.hash==='#'+(page==='challenge'?'proofs':page||'home'))
- let title={home:'The root layer for AI agents',desk:'Agent console',workspace:'Policy Lab',proofs:'Proofs in Lean 4'}[target]
+ let title={token:'Paradigm Token',home:'The root layer for AI agents',desk:'Agent console',workspace:'Policy Lab',proofs:'Proofs in Lean 4'}[target]
  if(target==='manual'){
   const key=keys.includes(section)?section:keys[0],index=keys.indexOf(key),next=keys[index+1]
   title=docs[key][0]
@@ -174,7 +191,7 @@ function route(){
   if(section==='lean'){load('vault.pdm');mode('lean')}
   else if(Object.hasOwn(examples,section+'.pdm'))load(section+'.pdm')
  }
- document.title='Paradigm — '+title
+ document.title=target==='token'?title:'Paradigm — '+title
  if(page==='sdk'||page==='language'||page==='challenge')$(page).scrollIntoView()
  else window.scrollTo(0,0)
  window.dispatchEvent(new Event('scenechange'))

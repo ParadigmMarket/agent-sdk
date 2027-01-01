@@ -210,3 +210,38 @@ body:has(dialog[open]){overflow:hidden}
  #desk .actionTabs button{font-size:13px}
  #desk .tools{display:flex}
 }
+
+/* Token reference */
+@media(min-width:761px) and (max-width:1250px){
+  header nav{gap:clamp(12px,1.6vw,20px)}
+  header nav a{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:890px){
+  header .bar{width:96%}
+  header nav{gap:11px}
+  .bar .brand{font-size:22px}
+  header nav a{font-size:13px}
+  header .social{padding:9px 11px;gap:6px}
+}
+#token{display:grid;place-items:center;min-height:92svh;padding:130px 0 75px}
+.mintPanel{width:min(630px,100%);min-width:0;text-align:center}
+.mintPanel img{display:block;margin:auto;object-fit:contain}
+.mintPanel h1{font:400 clamp(42px,7vw,90px)/1.08 var(--serif);letter-spacing:-.055em;margin:14px 0 44px}
+.mintPanel .eyebrow{justify-content:center;font-size:11px;margin-bottom:13px}
+.mintRow,.mintLinks,.mintLinks a,#copyMint{display:flex;align-items:center;justify-content:center}
+.mintRow{gap:16px;border:1px solid #edc89140;background:var(--surface);padding:13px 16px;border-radius:14px}
+.mintRow code{font:14px/1.65 var(--mono);overflow-wrap:anywhere;color:#fff0d8;user-select:all}
+#copyMint{color:var(--gold);gap:7px;font-size:14px;min-width:95px;min-height:44px;border-radius:9px;background:#edc89112}
+#copyMint:hover{background:#edc89126}
+.mintStatus{min-height:34px;color:var(--dim);font-size:13px;padding-top:6px}
+.mintLinks{gap:30px;font-size:15px}
+.mintLinks a{gap:5px;min-height:44px}
+.mintLinks svg{color:var(--gold);width:16px}
+@media(max-width:670px){
+ #token{padding:100px 0 45px}
+ .mintPanel h1{margin-bottom:34px}
+ .mintRow{flex-direction:column;gap:12px;padding:17px}
+ .mintRow code{font-size:13px;max-width:100%}
+ #copyMint{width:100%}
+ .mintLinks{gap:18px;font-size:14px}
+}
