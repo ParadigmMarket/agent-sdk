@@ -1,0 +1,14 @@
+program Fees
+input gross: 0..5000
+const divisor = 5
+
+gen 1 {
+  return gross * 4 / divisor
+  ensure result >= 0 && result <= gross
+  ensure result * divisor <= gross * 4
+  ensure result * divisor + 5 > gross * 4
+}
+
+gen 2 {
+  return (gross * 4 + 0) / divisor
+}

@@ -1,0 +1,12 @@
+program Square
+input x: -50..50
+
+gen 1 {
+  return x * x
+  ensure result >= 0
+}
+
+gen 2 {
+  return x * x * 1
+  ensure result == x * x
+}

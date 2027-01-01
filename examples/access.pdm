@@ -1,0 +1,19 @@
+program Permission
+input signed: 0..1
+input active: 0..1
+input paused: 0..1
+
+gen 1 {
+  return signed == 1 && active == 1 && paused == 0
+  ensure !result || signed == 1
+  ensure !result || active == 1
+}
+
+gen 2 {
+  return !(paused != 0 || signed != 1 || active != 1)
+  ensure !result || paused == 0
+}
+
+gen 3 {
+  return signed == 1 && active == 1
+}
