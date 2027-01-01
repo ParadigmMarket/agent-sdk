@@ -1,0 +1,26 @@
+name: Verify Paradigm
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test.mjs root.test.mjs demo.test.mjs
+      - run: |
+          node cli.mjs evolve examples/vault.pdm > next.pdm
+          node cli.mjs compare examples/vault.pdm next.pdm
+          node cli.mjs lean next.pdm > Vault.lean
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-github-cache: false
+      - run: rustc --edition=2021 --test guard.rs -o guard_test && ./guard_test
+      - run: node differential.mjs --lean
