@@ -1,0 +1,13 @@
+program Vault
+input spent: 0..100
+input amount: 0..100
+const cap = 100
+
+gen 1 {
+  return spent + amount <= cap
+  ensure result == (spent + amount <= cap)
+}
+
+gen 2 {
+  return cap - spent - amount >= 0
+}
