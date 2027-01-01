@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paradigm — The root layer for AI agents</title>
+<meta name="description" content="Give AI agents tools, shared budgets and permissions that survive delegation. Connect with JavaScript or MCP and inspect every call.">
+<meta property="og:title" content="Paradigm - The root layer for AI agents"><meta property="og:image" content="https://paradigm.market/Paradigm-Tree-500.png"><meta name="theme-color" content="#080706">
+
+<script type="module" src="console.mjs"></script>
+<link rel="icon" href="tree.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="root.css"><link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="forest.js"></script><script type="module" src="app.mjs"></script><script type="module" src="challenge.mjs"></script><script type="module" src="lineage.mjs"></script></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m9 0h9"/></symbol>
+<symbol id="run" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+<symbol id="branchIcon" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="5" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 15V8m0 7c0-6 12 0 12-7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="expandIcon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="orbitIcon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-26 12 12)"/><circle cx="12" cy="12" r="7"/></symbol>
+<symbol id="xmark" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M18.9 2H22l-7.5 8.57L23.3 22h-6.9l-5.41-7.06L4.82 22H1.68l7.85-8.98L1 2h7.07l4.9 6.46Zm-1.2 18h1.9L7.04 3.9H5Z"/></symbol></svg>
+<div id="scene" aria-hidden="true"><div id="halo"><i></i><i></i><i></i></div><canvas id="world"></canvas></div>
+<header><div class="wrap bar">
+
+<a href="#home" class="brand" aria-label="Paradigm home"><img src="tree.svg" alt="">Paradigm</a>
+<nav id="nav"><a href="#sdk">Agent SDK</a><a href="#playground">Policy Lab</a><a href="#proofs">Lean 4</a><a href="#docs">Docs</a><a class="sourceLink" href="https://github.com/ParadigmMarket" target="_blank" rel="noopener">GitHub <svg class="upRight" aria-hidden="true"><use href="#arrow"/></svg></a></nav>
+<div class="headActions"><a class="xlink" href="https://x.com/ParadigmMarket" target="_blank" rel="noopener" aria-label="Paradigm Labs on X"><svg><use href="#xmark"/></svg></a>
+<a class="social" href="#console">Open console <svg class="upRight"><use href="#arrow"/></svg></a></div>
+<button class="icon mobile" id="hamburger" aria-expanded="false" aria-label="Navigation"><svg><use href="#menu"/></svg></button>
+</div></header>
+<main class="wrap" id="home">
+<section class="hero" id="intro">
+<div class="intro">
+<div class="edition"><span class="star"></span>Paradigm Agent SDK</div>
+<h1>The root layer<br>for <em>AI agents.</em></h1>
+<p>Connect your agents to tools and shared memory. Set permissions once and enforce them across every branch.</p>
+<div class="links"><a class="btn primary" href="#connect">Connect agent <svg><use href="#arrow"/></svg></a><a class="btn secondary" href="#console/demo"><svg><use href="#run"/></svg>Try demo</a></div>
+</div>
+<a class="explore" href="#sdk"><span class="dropArrow"><svg><use href="#arrow"/></svg></span>Explore the SDK</a>
+<div id="mobileSpace"></div>
+<div id="orbit" tabindex="0" role="region" aria-label="3D tree. Drag or use arrow keys to rotate. Home resets the camera."></div>
+<div id="instrument">
+<div class="instrumentRow"><span><svg><use href="#orbitIcon"/></svg> Drag to rotate</span>
+<button title="Reset camera" aria-label="Reset camera" id="center"><svg><use href="#restart"/></svg></button>
+<button id="expand" title="Expand tree" aria-label="Expand tree"><svg><use href="#expandIcon"/></svg></button></div>
+<label for="growth">Growth <input id="growth" type="range" min="0" max="100" value="100"><output id="percent">100%</output></label>
+</div>
+</section>
+<section id="sdk" class="journey">
+<div class="lesson sdkIntro"><div class="edition">The agent SDK</div>
+<h2>One root.<br><em>Many agents.</em></h2>
+<p>As agents take on more work online, they need a way to share tools without handing every task the keys. Start with one root and give each agent a smaller set of permissions.</p>
+<div class="sdkChoices">
+<button data-focus="0" aria-pressed="true"><span>01</span>Delegate tools<svg><use href="#branchIcon"/></svg></button>
+<button data-focus="1" aria-pressed="false"><span>02</span>Share a budget<svg><use href="#branchIcon"/></svg></button>
+<button data-focus="2" aria-pressed="false"><span>03</span>Revoke a branch<svg><use href="#branchIcon"/></svg></button>
+</div>
+<div class="sample"><code id="rootLine"></code><p id="rootCaption"></p></div>
+<div class="links"><a class="btn secondary" href="#console">Try the console <svg><use href="#arrow"/></svg></a><a href="#docs/delegation">SDK reference</a></div>
+</div></section>
+<section id="language" class="journey"><div class="lesson">
+<div class="edition">Policy language</div>
+<h2>What survives<br>a rewrite?</h2>
+<p id="explanation"></p>
+<div id="lineage">
+<div class="rail" aria-label="Program versions">
+<button data-phase="0">Original</button><button data-phase="1">Broken rewrite</button><button data-phase="2">Repair</button>
+</div>
+<div class="readout" aria-live="polite"><code id="expression"></code><span id="total"></span></div>
+</div>
+<div class="links"><button id="watch" class="btn secondary"><svg><use href="#run"/></svg>Replay evolution</button><a href="#docs/inheritance">Policy guide</a></div>
+</div></section>
+<section class="endnote"><div class="edition">Paradigm Labs</div><h2>The future of the internet<br><em>is agents.</em></h2><a class="btn primary" href="#connect">Connect yours <svg><use href="#arrow"/></svg></a></section>
+</main>
+<main class="wrap" id="desk" hidden>
+<div class="labsky"><span class="eyebrow">Agent SDK &nbsp; / &nbsp; v1.0.0</span><span class="localFlag">Local session</span></div>
+<div class="sectitle"><h2>Agent console</h2><div class="tools"><button class="btn secondary" id="fresh"><svg><use href="#restart"/></svg>Reset</button><a href="#connect" class="btn primary">Connect agent <svg><use href="#arrow"/></svg></a></div></div>
+<div class="deskHint"><p>Run tools in this tab or generate code for your own agent.</p><a href="#console/demo"><svg><use href="#run"/></svg>Try the guided demo</a></div>
+<section id="tour" aria-label="Guided demo" hidden>
+<div class="panelTitle"><span class="eyebrow">Guided demo &nbsp; / &nbsp; Separate session</span><a href="#console" aria-label="Close demo"><svg><use href="#closeIcon"/></svg></a></div>
+<div class="tourLayout">
+<div class="tourStory" aria-live="polite"><h3 id="tourTitle"></h3><p id="tourBody"></p>
+<div id="tourDecision"></div><div id="tourNote"></div></div>
+<div id="tourTree" aria-label="Branch budgets"></div>
+</div>
+<div class="tourFooter"><div id="tourSteps" aria-label="Replay to step"></div>
+<button id="tourNext" class="btn primary"></button><a class="btn primary" id="tourDone" href="#console" hidden>Try it yourself <svg><use href="#arrow"/></svg></a></div>
+<details><summary>Inspect SDK receipts</summary><pre id="tourTrace"></pre></details>
+</section>
+<div id="workbench">
+<div class="consoleGrid">
+<div class="agentList"><div class="panelTitle">Root budget <output id="balance"></output></div><progress id="meter" value="100" max="100"></progress>
+<div id="branches" aria-label="Agent branches"></div>
+<button class="plain" id="branchNew">+ Delegate to child</button></div>
+<div class="inspector"><div class="panelTitle"><span id="who"></span><button id="revoke">Revoke branch</button></div>
+<p id="scopeText"></p>
+<div class="actionTabs"><button id="callTab" aria-pressed="true">Tool call</button><button id="rawTab" aria-pressed="false">JSON</button><button id="pluginTab" aria-pressed="false">Integration code</button></div>
+<div id="callPanel">
+<div class="presets" aria-label="Example calls"><button data-call="remember">Remember</button><button data-call="recall">Recall</button><button data-call="analyze">Analyze</button></div>
+<div id="simple"><label for="payload" id="payloadLabel"></label><textarea id="payload" rows="2" maxlength="4096"></textarea></div>
+<label class="sr" for="request">JSON tool request</label><textarea id="request" autocapitalize="off" maxlength="16384" rows="7" spellcheck="false" hidden></textarea>
+<div class="callControls"><button id="sendCall" class="btn primary"><svg><use href="#run"/></svg>Run call</button><a href="#docs/calls">Request formats</a></div>
+<div id="reply" aria-live="polite"></div></div>
+<div id="pluginPanel" hidden><div class="presets" id="formats"></div><p id="steps"></p><div id="snippets"></div><a class="plain" id="integrationGuide" href="#docs/adapters">Integration guide</a></div></div>
+</div>
+<section class="logs"><div class="panelTitle">Session receipts <button id="copyLog">Copy JSON</button></div><div id="log"></div></section>
+</div>
+<dialog id="connectForm"><form id="agentForm"><div class="panelTitle"><span class="eyebrow" id="context"></span><button type="button" id="dismiss" aria-label="Close"><svg><use href="#closeIcon"/></svg></button></div>
+<h2 id="formTitle">Connect agent</h2><p id="formInfo"></p>
+<label>Agent name<input name="agentName" required pattern="[A-Za-z][A-Za-z0-9_\-]{0,47}" maxlength="48" autocomplete="off" title="Start with a letter. Use letters, numbers, hyphens or underscores."></label>
+<div class="formPair"><label>Credit limit<input name="limit" type="number" required min="1" max="100"></label>
+<label>Integration<select name="provider"><option value="browser">JavaScript</option><option value="openai">OpenAI</option><option value="anthropic">Claude</option><option value="mcp">MCP</option></select></label></div>
+<fieldset><legend>Allowed tools</legend><div id="grants"></div></fieldset>
+<p id="formError" role="alert"></p><button type="submit" class="btn primary">Create integration <svg><use href="#arrow"/></svg></button></form></dialog>
+</main>
+<main class="wrap" id="workspace" hidden>
+<section id="playground"><div class="labsky"><span class="eyebrow">POLICY LANGUAGE</span><span id="verdict"></span></div>
+<div class="sectitle"><h2>Policy Lab</h2>
+<div class="tools"><div class="chooser"><select id="example" aria-label="Choose an example"></select><svg><use href="#down"/></svg></div><button class="btn secondary" id="evolve"><svg><use href="#branchIcon"/></svg>Evolve</button><button class="btn primary" id="runBtn"><svg><use href="#run"/></svg>Run checks</button></div>
+</div>
+<div class="ide">
+<div class="left">
+<div class="tabs"><button id="file" class="selected"><svg><use href="#code"/></svg><span>vault.pdm</span></button><button id="byte">Bytecode</button><button id="leanTab">Lean 4</button>
+<div class="push"></div><button class="icon" id="reset" title="Restore example" aria-label="Restore example"><svg><use href="#restart"/></svg></button>
+<button class="icon" id="copyBtn" title="Copy code" aria-label="Copy code"><svg><use href="#copy"/></svg></button>
+</div>
+<div class="editor"><pre id="nums" aria-hidden="true"></pre><pre id="paint" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" aria-label="Paradigm program"></textarea><pre id="asm" hidden></pre></div>
+<div class="status"><span id="cursor"></span><span>Ctrl / ⌘ + Enter to run</span></div>
+</div>
+<div class="right">
+<div class="tabs"><button class="selected" id="reportTab">Verification</button><button id="traceTab">Run inputs</button><div class="push"></div><span class="led" id="led">Ready</span></div>
+<div id="report" aria-live="polite"></div><div id="trace" hidden></div>
+<div class="status"><span>Paradigm VM</span><button id="receipt">View report</button></div>
+</div></div>
+<div class="labBar"><button class="btn secondary" id="bench">Benchmark</button><button class="btn secondary" id="pin">Set baseline</button><button class="btn secondary" id="compare" disabled>Compare</button><a href="#docs/proofs">Proof guide</a></div>
+<div id="baseline" role="status"></div><div id="resultInfo" role="status"></div>
+<p id="notice" role="status"></p>
+</section>
+<section class="block"><div class="examples"><h3>Example programs</h3><div id="exList"></div></div>
+</section>
+</main>
+<main class="wrap" id="proofs" hidden>
+<section class="reference">
+<div class="edition">Formal verification</div>
+<h2>Proofs in Lean 4</h2>
+<p>Paradigm turns each supported guarantee into a Lean theorem. Review the proof script in the playground. The browser runs finite checks. Formal proof checking requires the Lean kernel.</p>
+<div class="links"><a class="btn primary" href="#playground/lean">Inspect Vault proof</a><a href="#docs/proofs">Proof guide</a></div>
+<h3>Compare three spending rules</h3>
+<p>Run the original, broken and repaired versions against the same 10,201 input pairs. Compare their decisions with an independent arithmetic check.</p>
+<div class="labBar"><button class="btn secondary" id="runComparison">Run comparison</button><a href="#playground/reset">Replay failure</a></div>
+<div id="traceResult" aria-live="polite"></div>
+<div class="labBar"><button id="viewReference" class="plain">Read Lean reference</button><a href="#docs/model">Inheritance in Lean</a></div>
+<pre id="leanView" hidden></pre></section>
+<section id="challenge">
+<div class="eyebrow">UNSIGNED ARITHMETIC</div>
+<h2>One unit past the limit.</h2>
+<p>A spending rule can pass 10,201 small tests and still fail at the edge of a 64-bit integer. Find the input that changes its decision.</p>
+<div class="duel">
+<div class="explain"><div class="overline">The shortcut</div>
+<pre>spent.wrapping_add(amount) &lt;= cap</pre>
+<p>At 2<sup>64</sup>, the sum wraps to zero. The shortcut can authorize spending above the cap.</p>
+<div class="overline">The guarded rewrite</div>
+<pre>spent &lt;= cap &amp;&amp; amount &lt;= cap - spent</pre>
+<p>Check the existing balance first. Rust skips subtraction when the first condition is false. The remaining capacity then fits in a u64.</p>
+<div class="labBar"><button class="plain" id="proof64">View Lean 4</button><button class="plain" id="rust64">View Rust</button></div><pre id="guardView" hidden></pre>
+</div>
+<div class="witnessCard">
+<div class="choices"><button data-case="0">Overflow</button><button data-case="1">Exact cap</button><button data-case="2">Over cap</button><button data-case="3">Overspent</button></div>
+<label>Spent<input inputmode="numeric" maxlength="20" id="spent64" value="18446744073709551615"></label>
+<label>Amount<input inputmode="numeric" maxlength="20" id="amount64" value="1"></label>
+<label>Cap<input inputmode="numeric" maxlength="20" id="cap64" value="18446744073709551615"></label>
+<div id="wresult" aria-live="polite"></div><button class="plain" id="replayLink">Copy replay link</button><input aria-label="Replay link" id="replayValue" hidden readonly>
+</div></div>
+<p class="scope">The browser uses BigInt to model unsigned arithmetic. <a href="#docs/proofs">See verification scope</a></p>
+</section>
+</main>
+<main class="wrap manual" id="manual" hidden>
+<aside><label for="search">Documentation</label><input id="search" type="search" placeholder="Search docs" autocomplete="off"><div id="chapters"></div><a class="btn secondary" href="#console">Open console</a></aside>
+<article id="chapter"></article></main>
+<footer><div class="wrap"><div><a href="https://x.com/ParadigmMarket" class="brand" target="_blank" rel="noopener"><img src="tree.svg" alt="">Paradigm Labs</a><p>A research and investment firm exploring crypto, artificial intelligence, robotics and beyond.</p></div><div class="footnav"><a href="#language">Language</a><a href="#console">Console</a><a href="#docs">Documentation</a><a href="https://github.com/ParadigmMarket" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/ParadigmMarket" target="_blank" rel="noopener">@ParadigmMarket</a></div></div></footer>
+<dialog id="reportDialog"><form method="dialog"><h3>Verification report</h3><button class="icon" aria-label="Close report"><svg><use href="#closeIcon"/></svg></button></form><pre id="reportText"></pre></dialog></body></html>

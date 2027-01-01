@@ -1,0 +1,212 @@
+/* Paradigm agent SDK */
+:root{--bg:#080705;--gold:#f1c880;--dim:#c2bcb2;--surface:#12100df7}
+::selection{background:#e6b05a44}
+body{overflow-x:clip}
+.brand{color:#fff4df;font-size:29px;letter-spacing:-.046em}
+.brand img{width:37px;height:37px}
+header .bar{height:84px;width:89%;border-color:#f6c47e26}
+nav a{font-weight:400;color:#d9d5cd}
+nav a:hover,.footnav a:hover{color:#ffdfa8}
+.sourceLink{display:flex;align-items:center;gap:3px}
+.sourceLink svg{width:14px;height:14px;color:var(--gold)}
+.footnav{flex-wrap:wrap;row-gap:12px}
+@media(min-width:761px) and (max-width:1000px){header nav{gap:clamp(10px,1.8vw,18px)}header .bar{width:94%;gap:8px}header nav a{white-space:nowrap}.footnav{justify-content:flex-end}}
+.headActions,.xlink,.dropArrow{display:flex;align-items:center;justify-content:center}
+.headActions{gap:26px}
+.xlink svg{width:16px;height:16px}
+.social{font-size:13px;letter-spacing:-.005em;padding:10px 18px;color:#ffe9ca;background:#d9b77a0a;border-color:#d8b87562}
+.upRight{transform:rotate(-45deg)}
+/* The tree stays in world space behind the product tour. */
+#scene{background:radial-gradient(ellipse 38% 51% at var(--cx,72%) var(--cy,50%),#69381366,#311b0c5c 55%,transparent),radial-gradient(ellipse 60% 28% at 63% 80%,#4d2a1040,transparent 96%),#070605}
+#halo{border-color:#ebba7036;background:radial-gradient(ellipse at center,#ca711120,transparent 70%);box-shadow:none}
+#halo i:nth-child(2){border-color:#ffd8992e;inset:-2.2%;border-style:solid;mask-image:repeating-conic-gradient(#000 0deg .12deg,transparent .12deg 2deg);border-width:6px}
+#halo i:nth-child(1){inset:-9%;border-color:#fbc27116}
+#halo i:nth-child(3){inset:8%}
+.hero{padding:118px 0 100px}
+.intro{width:50%}
+.intro .edition{font-size:11px;letter-spacing:.19em;color:#efcb91}
+.star{width:15px;height:20px}
+h1,.intro h1{font:400 min(7.67vw,14svh,144px)/.95 var(--serif);letter-spacing:-.062em;margin:27px 0 26px -.032em}
+h1 em,h2 em{font-weight:400;letter-spacing:-.065em;color:#f6cf90}
+.intro p{font:370 clamp(16px,1.28vw,23px)/1.6 Geist,sans-serif;color:#cfc8be;letter-spacing:-.012em;max-width:25em;text-wrap:pretty}
+.intro .links{margin-top:34px;align-items:center}
+.intro .btn,.endnote .btn{font-size:15px;gap:12px;padding:0 24px;transition:background .25s,box-shadow .25s,transform .25s;border-radius:28px;height:50px}
+.intro .btn.primary{background:linear-gradient(117deg,#ffedc8,#efc581);color:#211606}
+.btn.primary svg{transition:transform .22s}
+.btn.primary:hover svg{transform:translateX(3px)}
+.intro .btn:hover{transform:translateY(-2px)}
+.intro .btn.secondary{background:#120f0b91;border-color:#e5cda349}
+.intro .secondary svg{color:#ead1aa;width:17px}
+.dropArrow{width:30px;height:30px;border-radius:50%;border:1px solid #ffdfa53d}
+.dropArrow svg{width:16px;transform:rotate(90deg);color:var(--gold)}
+.explore,#instrument{font:400 12px Geist;letter-spacing:.01em;color:#c3b7a5}
+.explore:hover{color:white}
+#instrument{bottom:4.2%}
+#sdk{padding-top:100px}
+.sdkIntro h2,.endnote h2{font-size:clamp(52px,5.15vw,96px)}
+.sdkIntro p{min-height:0;font-size:16px;max-width:31em}
+.sdkChoices{margin-top:24px;border-top:1px solid var(--line)}
+.sdkChoices button{width:100%;display:flex;align-items:center;text-align:left;border-bottom:1px solid var(--line);gap:22px;letter-spacing:-.02em;font-size:18px;padding:15px 2px;color:#b0a99e}
+.sdkChoices button span,.sdkChoices svg{font:12px var(--mono);color:#928677}
+.sdkChoices svg{margin-left:auto;opacity:.25}
+.sdkChoices button[aria-pressed=true],.sdkChoices button:hover,.sdkChoices button[aria-pressed=true] :is(span,svg){color:var(--gold);opacity:1}
+.sample{background:#15120dc9;padding:15px 18px;border-left:1px solid #edc082;margin-top:16px}
+.sample code{font-size:13px;overflow-wrap:anywhere}
+.sample p{margin-top:7px;line-height:1.5;font-size:14px}
+.sdkIntro .links{margin-top:20px}
+.endnote{padding:14vh 0 16vh;border-top:1px solid var(--line);text-align:center}
+.endnote .edition{justify-content:center}
+.endnote .edition:before{display:none}
+.endnote h2{margin:28px auto 38px}
+.expanded .endnote{visibility:hidden}
+#desk{max-width:1170px;padding:130px 0 100px;min-height:94svh}
+.localFlag{display:flex;align-items:center;gap:9px;color:#dcd2bd}
+.localFlag:before{content:'';background:#d6edba;height:6px;width:6px;border-radius:50%;box-shadow:0 0 7px #c2eba557}
+.deskHint{font-size:15px;margin:-6px 0 24px;max-width:52em}
+.consoleGrid,.logs,dialog{border:1px solid #f7d49938;border-radius:16px;background:var(--surface);box-shadow:0 16px 66px #0003}
+.consoleGrid{display:grid;grid-template-columns:minmax(230px,29%) minmax(0,1fr);overflow:hidden}
+.agentList,.inspector,.logs{padding:24px 27px;min-width:0}
+.agentList{background:linear-gradient(162deg,#2a201459,transparent 60%);border-right:1px solid var(--line)}
+.panelTitle,.callControls,.formPair,#grants label,.logRow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.panelTitle{font-size:16px;font-weight:500;letter-spacing:-.023em;overflow-wrap:anywhere}
+.panelTitle output,.panelTitle button,.callControls a,#scopeText,#log p,#desk .plain,#desk .eyebrow{font-size:13px}
+.panelTitle output,.panelTitle button,.callControls a,#desk .plain{color:var(--gold);font-weight:400;flex-shrink:0}
+#desk .eyebrow{font-size:11px;letter-spacing:.12em}
+.panelTitle button:hover,.callControls a:hover,#desk .plain:hover{text-decoration:underline}
+#meter{display:block;width:100%;height:4px;margin:14px 0 27px;accent-color:var(--gold);border:0;appearance:none}
+#meter::-webkit-progress-bar{background:#f8d49526;border-radius:2px}
+#meter::-webkit-progress-value{background:#edc993;border-radius:2px}
+#branches{max-height:420px;overflow:auto}
+#branches button{display:flex;align-items:center;gap:9px;height:43px;text-align:left;width:100%;padding-right:12px;font-size:14px;border-radius:7px;color:#d2cbbe}
+#branches button:before{content:'';border:1px solid #dab883a1;width:6px;height:6px;transform:rotate(45deg);flex:none}
+#branches span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#branches small{margin-left:auto;flex:none;color:#aba598;font:11px var(--mono)}
+#branches button[aria-pressed=true],#branches button:hover,.presets button[aria-pressed=true]{background:#edc89115;color:var(--gold)}
+#branchNew{margin-top:20px;padding:0 9px}
+#revoke{color:#eca992}
+#scopeText{margin:6px 0 20px;color:#c4bcae}
+.actionTabs,.presets{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.actionTabs{border-bottom:1px solid var(--line)}
+.actionTabs button{font-size:14px;padding:10px 0;color:#c2b9af}
+.actionTabs button[aria-pressed=true]{color:var(--gold);box-shadow:0 1px var(--gold)}
+.presets{gap:7px;margin:19px 0 13px}
+.presets button{font-size:13px;padding:6px 13px;border:1px solid var(--line);border-radius:30px}
+.presets button[aria-pressed=true]{border-color:#f5c78273}
+#request,#desk pre{padding:15px 18px;background:#090806bf;border-radius:9px;border:1px solid var(--line);font:13px/1.75 var(--mono);color:#e9d0a3;width:100%;margin:0;overflow:auto}
+#request{resize:vertical;min-height:165px;display:block;caret-color:#ffc97e}
+#desk pre{margin:9px 0 18px}
+#desk .btn{height:40px;font-size:14px;padding:0 16px}
+.callControls{justify-content:flex-start;gap:18px;margin:15px 0 0}
+#reply{font:13px var(--mono);margin-top:20px;color:#f1ab94;overflow-wrap:anywhere}
+#reply pre{white-space:pre-wrap}
+#reply:empty{margin-top:0}
+#pluginPanel p{font-size:14px;margin:12px 0}
+#snippets .panelTitle{font-size:13px;color:#ddd5c9;margin-top:17px}
+.logs{margin-top:22px}
+#log{margin-top:16px;max-height:330px;overflow:auto}
+.logRow{display:grid;grid-template-columns:6% 1fr 1fr 14% 1.45fr 7%;border-top:1px solid var(--line);padding:14px 0;font:13px var(--mono);overflow-wrap:anywhere;color:var(--dim)}
+.logRow span:last-child{text-align:right}
+.allowed strong,#reply .allowed{color:#b9d99f}
+.denied strong,.failed strong{color:#f2a187}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#connectForm{padding:28px;width:min(460px,94vw);color:#fff4df;max-height:92dvh}
+#connectForm::backdrop{background:#000a;backdrop-filter:blur(12px)}
+#connectForm h2{font-size:44px;margin:16px 0}
+#connectForm p{font-size:14px;line-height:1.55}
+#connectForm label,fieldset{display:block;color:#e8dfd3;font-size:14px;margin-top:17px;min-width:0}
+#connectForm :is(input:not([type=checkbox]),select){width:100%;max-width:none;height:41px;padding:0 12px;background:#0c0a08;border:1px solid var(--line);border-radius:7px;font:14px Geist;margin-top:5px}
+.formPair label{flex:1}
+fieldset{border:0;padding:0;margin-inline:0}
+legend{padding:0}
+#grants label{display:flex;cursor:pointer;justify-content:flex-start;gap:10px;margin-top:9px;font:13px var(--mono)}
+#grants small{margin-left:auto;color:var(--gold)}
+#grants input{accent-color:var(--gold);width:16px;height:16px;margin:0}
+#formError{color:#ffac98;margin-top:15px}
+#connectForm .btn{margin-top:10px;width:100%}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1000px){
+  .headActions{gap:12px}.xlink{display:none}.brand{font-size:25px}
+  .intro .btn{padding:0 17px;height:46px;font-size:14px}.intro .links{gap:10px}
+  .agentList,.inspector,.logs{padding:19px}
+  .sdkIntro{width:49%}
+  h1,.intro h1{font-size:7.9vw}
+}
+@media(max-width:760px){
+  header .bar{height:68px;width:91%;gap:9px}
+  .headActions{margin-left:auto}.social{padding:7px 12px;font-size:12px;gap:5px}
+  .brand img{width:31px;height:31px}.brand{font-size:23px}
+  .hero{padding:109px 0 20px}.intro{width:100%}
+  h1,.intro h1{font-size:min(14.4vw,82px);line-height:.99;margin:16px 0 18px}
+  .intro p{font-size:15px;max-width:25em;text-wrap:balance}
+  .intro .edition{font-size:10px}.intro .edition:after{display:none}
+  .intro .btn{padding:0 15px;height:43px;gap:7px;font-size:13px}.intro .links{margin-top:21px}
+  #mobileSpace{margin-top:8px}
+  #sdk,.journey{padding:105px 0 50px;min-height:0;border-top:1px solid var(--line)}
+  .sdkIntro{width:100%}.sdkIntro h2,.endnote h2{font-size:min(11vw,62px)}
+  .sdkChoices button{font-size:16px}
+  .consoleGrid{display:block}.agentList{border-right:none;border-bottom:1px solid var(--line)}
+  #desk{padding:100px 0 65px}.agentList,.inspector,.logs{padding:16px}
+  #meter{margin-bottom:12px}#branchNew{margin-top:11px}#branches{max-height:158px}
+  .presets button{font-size:12px;padding:6px 10px}.presets{gap:5px}
+  #desk pre,#request{font-size:12px;padding:10px}
+  .logRow{grid-template-columns:1fr 1fr 1fr;gap:9px;font-size:11px}.logRow span:nth-child(5){grid-column:2}
+  #connectForm{padding:21px}
+  #desk .labsky{gap:5px;font-size:11px}
+}
+@media(max-width:370px){.intro .btn{padding:0 9px}.intro .btn svg,.social svg{display:none}.brand{font-size:20px}.lesson .links{flex-wrap:wrap;gap:12px}}
+
+#reply p{font:13px/1.55 Geist,sans-serif}
+.docSnippet{position:relative}
+.copySnippet{position:absolute;right:10px;top:9px;background:#24201b;border-radius:5px;border:1px solid var(--line);font-size:12px;color:var(--gold);padding:4px 9px}
+.manual .docSnippet pre{padding:47px 18px 18px;margin:18px 0}
+#chapters,pre,#branches,#log,textarea,aside{scrollbar-width:thin;scrollbar-color:#503f2c transparent}
+@media(max-width:760px){#mobileSpace{margin-top:20px}}
+.deskHint,.deskHint a,.tourFooter,#tourSteps,#tourDecision,#tourTree>div{display:flex;align-items:center;gap:12px}
+.deskHint,.tourFooter,#tourTree>div{justify-content:space-between}
+.deskHint{max-width:none;flex-wrap:wrap}
+.deskHint a{color:var(--gold);gap:6px;font-size:14px}
+.deskHint a:hover{text-decoration:underline}
+#payloadLabel,#tour summary{color:var(--dim);font-size:13px}
+#payload{background:#080705b0;font:15px/1.55 Geist,sans-serif;color:#fff1d7;resize:vertical;display:block;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:9px;min-height:82px;margin-top:8px}
+#callPanel .presets small{margin-left:9px;opacity:.8;font:11px var(--mono)}
+#reply p{margin-top:8px;white-space:pre-wrap}
+#tour{overflow:hidden;border-radius:18px;border:1px solid #f7d49938;background:radial-gradient(ellipse at 87% 42%,#62401b47,transparent 50%),var(--surface);padding:clamp(20px,3vw,46px)}
+#tour .panelTitle a{display:flex;padding:5px}
+.tourLayout{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center;padding:36px 0 44px}
+#tourTitle{font:400 clamp(36px,3.7vw,56px)/1.05 var(--serif);letter-spacing:-.05em}
+#tourBody{margin:16px 0 22px;max-width:30em;min-height:5em}
+#tourDecision{font:13px var(--mono);flex-wrap:wrap;gap:10px}
+#tourDecision strong{font-weight:450;border-radius:5px;padding:4px 9px;background:#b9d99f12}
+#tourDecision.denied strong{background:#f2a18714}
+#tourNote{font:14px Geist,sans-serif;color:var(--gold);margin-top:12px}
+#tourTree>div{position:relative;background:#0d0b09dc;border:1px solid var(--line);border-radius:11px;padding:13px 19px;font-size:17px}
+#tourTree>div+div{margin:21px 0 0 9%}
+#tourTree>div:nth-child(3){margin-left:18%}
+#tourTree>div+div:before{position:absolute;content:'';left:-5%;bottom:50%;width:5%;height:calc(50% + 22px);border:solid #efd09978;border-width:0 0 1px 1px;border-radius:0 0 0 9px}
+#tourTree small{display:block;font:12px Geist;color:var(--dim);margin-top:1px}
+#tourTree output{color:var(--gold);font:13px var(--mono)}
+#tourTree .current{border-color:#f7c981ae;box-shadow:0 0 35px #e1aa4920}
+#tourTree .revoked{border-color:#f2a18750;box-shadow:none}
+#tourTree .revoked output{color:#f2a187}
+.tourFooter{border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+#tourSteps{gap:6px}
+#tourSteps button{font:13px var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:50%;width:38px;height:38px}
+#tourSteps button:is([aria-pressed=true],:hover){color:var(--gold);background:#f6ca7b16;border-color:#ebc88c85}
+#tour summary{cursor:pointer;margin-top:18px;width:fit-content}
+#tourTrace{max-height:255px}
+@media(max-width:760px){
+ .tourLayout{display:flex;flex-direction:column;gap:22px;align-items:stretch;padding:18px 0 26px}
+ #tourBody{font-size:14px;min-height:0;margin:12px 0}
+ #tourTree>div{font-size:15px;padding:7px 12px}
+ #tourTree output{font-size:11px}
+ #tourTree>div+div{margin-top:12px}
+ #tourTree>div+div:before{height:calc(50% + 13px)}
+ .tourFooter{gap:15px;padding-top:16px}
+ #tour .btn{width:100%}
+ #tourSteps{width:100%;justify-content:center}
+ #callPanel .presets button{padding:6px 9px}
+ #callPanel .presets small{display:block;margin:4px 0 0;font-size:10px}
+ #desk .actionTabs{gap:14px}
+ #desk .actionTabs button{font-size:13px}
+ #desk .tools{display:flex}
+}
